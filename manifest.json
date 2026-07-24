@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "DirectTo Focus",
+  "version": "1.1",
+  "description": "Replaces New Tab with a target URL (e.g., Raindrop.io) while keeping focus on the browser's URL Bar.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "DirectTo Focus Settings"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab/newtab.html"
+  }
+}
