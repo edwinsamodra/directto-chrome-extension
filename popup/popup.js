@@ -1,5 +1,3 @@
-const DEFAULT_URL = 'https://app.raindrop.io/';
-
 document.addEventListener('DOMContentLoaded', () => {
   const targetUrlInput = document.getElementById('targetUrl');
   const saveBtn = document.getElementById('saveBtn');
@@ -8,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load current settings
   chrome.storage.sync.get(['targetUrl'], (data) => {
-    targetUrlInput.value = data.targetUrl || DEFAULT_URL;
+    targetUrlInput.value = data.targetUrl || '';
   });
 
   // Save settings
@@ -20,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     chrome.storage.sync.set({
-      targetUrl: url || DEFAULT_URL
+      targetUrl: url
     }, () => {
       statusDiv.textContent = 'Settings saved!';
       setTimeout(() => {
@@ -32,8 +30,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Open Target URL
   openBtn.addEventListener('click', () => {
     chrome.storage.sync.get(['targetUrl'], (data) => {
-      const urlToOpen = data.targetUrl || DEFAULT_URL;
-      chrome.tabs.create({ url: urlToOpen });
+      const urlToOpen = data.targetUrl;
+      if (urlToOpen) {
+        chrome.tabs.create({ url: urlToOpen });
+      } else {
+        chrome.tabs.create({}); // opens standard/overridden new tab page
+      }
     });
   });
 });

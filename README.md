@@ -1,11 +1,11 @@
 # DirectTo Focus - Chrome Extension
 
-Chrome Extension Manifest V3 yang menyematkan (embed) URL target (secara default `https://app.raindrop.io/`) ke dalam halaman Tab Baru (New Tab) menggunakan `<iframe>`, tetapi dengan cerdas mempertahankan fokus kursor pengetikan pada **URL Bar / Omnibox** browser.
+Chrome Extension Manifest V3 yang menyematkan (embed) URL target pilihan Anda ke dalam halaman Tab Baru (New Tab) menggunakan `<iframe>`, tetapi dengan cerdas mempertahankan fokus kursor pengetikan pada **URL Bar / Omnibox** browser. Saat pertama kali digunakan, pengguna dipersilakan mengisi URL target terlebih dahulu sebelum halaman disematkan.
 
 ## Fitur Utama
 
 - **URL Bar Focus**: Mengizinkan pengguna untuk langsung mengetik pencarian Google atau mengetik URL lain sesaat setelah membuka Tab Baru.
-- **Dynamic Target URL**: Mengubah halaman target secara dinamis langsung dari menu Popup pengaturan ekstensi (misalnya diganti ke Notion, Google Calendar, dll).
+- **Dynamic Target URL**: Mengubah halaman target secara dinamis langsung dari menu Popup pengaturan ekstensi atau layar onboarding awal (misalnya diisi dengan Notion, Google Calendar, bookmark manager pilihan Anda, dll).
 - **Anti-Iframe Bypass**: Memanfaatkan API `declarativeNetRequest` di service worker latar belakang untuk menghapus header pemblokiran iframe seperti `X-Frame-Options` dan `Content-Security-Policy` sehingga halaman target dapat dimuat dengan sempurna.
 
 ## Struktur Folder
