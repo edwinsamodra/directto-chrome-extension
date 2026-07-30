@@ -10,9 +10,19 @@
   "host_permissions": [
     "<all_urls>"
   ],
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "192": "images/icon-192.png"
+  },
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "DirectTo Focus Settings"
+    "default_title": "DirectTo Focus Settings",
+    "default_icon": {
+      "16": "images/icon-16.png",
+      "32": "images/icon-32.png",
+      "192": "images/icon-192.png"
+    }
   },
   "background": {
     "service_worker": "background.js"
